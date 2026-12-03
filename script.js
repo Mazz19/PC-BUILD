@@ -1,5 +1,5 @@
-async function getPartite(id) {
-  const risposta = await fetch(`/api/competizione?${id}`);
+async function getPartite(campionato) {
+  const risposta = await fetch(`/api/competizione?campionato=${campionato}`);
 
   if (!risposta.ok) {
     console.error("Errore:", risposta.status);
@@ -7,7 +7,35 @@ async function getPartite(id) {
   }
 
   const dati = await risposta.json();
-  console.log(dati);
+
+  // Tengo solo le partite di oggi, domani e dopodomani (ora locale)
+  const inizio = new Date();
+  inizio.setHours(0, 0, 0, 0);
+
+  const limite = new Date(inizio);
+  limite.setDate(inizio.getDate() + 3);
+
+  const partite = dati.matches.filter((p) => {
+    const data = new Date(p.utcDate);
+    return data >= inizio && data < limite;
+  });
+
+  if (partite.length === 0) {
+    console.log("Nessuna partita nei prossimi 3 giorni");
+    return;
+  }
+
+  for (const p of partite) {
+    const quando = new Date(p.utcDate).toLocaleString("it-IT", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
+    console.log(`${quando} - ${p.homeTeam.name} vs ${p.awayTeam.name}`);
+  }
 }
 
-getPartite(2019);
+getPartite("SA");
