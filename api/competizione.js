@@ -21,8 +21,7 @@ module.exports = async function handler(req, res) {
   oggi.setUTCDate(fine.getUTCDate() - 3);
 
   const filtri = new URLSearchParams({
-    dateFrom: formattaData(oggi),
-    dateTo: formattaData(fine)
+    status: "FINISHED"
   });
 
   try {
