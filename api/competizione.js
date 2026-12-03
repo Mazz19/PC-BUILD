@@ -3,7 +3,8 @@ const CAMPIONATI_AMMESSI = ["SA", "PL", "PD", "BL1", "FL1", "CL"];
 module.exports = async function handler(req, res) {
 
   const campionato = req.query.campionato;
-  const params = req.query.status;
+  // const params = req.query.stato;
+  const id = req.query.id;
 
   if (!CAMPIONATI_AMMESSI.includes(campionato)) {
     return res.status(400).json({ errore: "Campionato non valido" });
@@ -11,7 +12,7 @@ module.exports = async function handler(req, res) {
 
   try {
     const risposta = await fetch(
-      `https://api.football-data.org/v4/competitions/${campionato}/${status}`,
+      `https://api.football-data.org/v4/competitions/${campionato}/${id}/matches`,
       { headers: { "X-Auth-Token": process.env.FOOTBALL_API } }
     );
 
