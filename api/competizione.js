@@ -18,7 +18,7 @@ module.exports = async function handler(req, res) {
   // Intervallo: da oggi a oggi + 3 giorni (il giorno in più è un margine di sicurezza)
   const oggi = new Date();
   const fine = new Date();
-  fine.setUTCDate(fine.getUTCDate() - 3);
+  oggi.setUTCDate(fine.getUTCDate() - 3);
 
   const filtri = new URLSearchParams({
     dateFrom: formattaData(oggi),
