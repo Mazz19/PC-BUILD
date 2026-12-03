@@ -1,5 +1,5 @@
-async function getPartite(campionato,status) {
-  const risposta = await fetch(`/api/competizione?campionato=${campionato}?status=${status}`);
+async function getPartite(campionato,stato) {
+  const risposta = await fetch(`/api/competizione?campionato=${campionato}?stato=${stato}`);
 
   if (!risposta.ok) {
     console.error("Errore:", risposta.status);
