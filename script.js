@@ -32,7 +32,8 @@ async function getPartite(campionato) {
     console.log(`${quando} - ${p.homeTeam.name} vs ${p.awayTeam.name}`);
     console.log(`${p.score.fullTime.home}`);
     console.log(`${p.score.fullTime.away}`);
+    let arr = p.map((home)=>{home: p.home})
   }
 }
-
+console.log(arr)
 getPartite("SA");
