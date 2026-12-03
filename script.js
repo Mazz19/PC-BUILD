@@ -30,7 +30,7 @@ async function getPartite(campionato) {
     });
 
     console.log(`${quando} - ${p.homeTeam.name} vs ${p.awayTeam.name}`);
-    console.log(`${p}`);
+    console.log(`${p.scores}`);
   }
 }
 
