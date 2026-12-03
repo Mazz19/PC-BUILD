@@ -1,5 +1,5 @@
 async function getPartite(id) {
-  const risposta = await fetch(`/api/competizione?id=${id}`);
+  const risposta = await fetch(`/api/competizione?${id}`);
 
   if (!risposta.ok) {
     console.error("Errore:", risposta.status);
