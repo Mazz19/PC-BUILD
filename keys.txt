@@ -1,0 +1,29 @@
+0: "area"
+​
+1: "competition"
+​
+2: "season"
+​
+3: "id"
+​
+4: "utcDate"
+​
+5: "status"
+​
+6: "matchday"
+​
+7: "stage"
+​
+8: "group"
+​
+9: "lastUpdated"
+​
+10: "homeTeam"
+​
+11: "awayTeam"
+​
+12: "score"
+​
+13: "odds"
+​
+14: "referees"
