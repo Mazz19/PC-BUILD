@@ -10,4 +10,4 @@ async function getPartite(campionato) {
   console.log(dati);
 }
 
-getPartite("SA");
+getPartite("SA";"SCHEDULED");
