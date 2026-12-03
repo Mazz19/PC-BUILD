@@ -1,5 +1,5 @@
-async function getPartite(campionato) {
-  const risposta = await fetch(`/api/competizione?campionato=${campionato}`);
+async function getPartite(campionato,status) {
+  const risposta = await fetch(`/api/competizione?campionato=${campionato}?status=${status}`);
 
   if (!risposta.ok) {
     console.error("Errore:", risposta.status);
@@ -10,4 +10,4 @@ async function getPartite(campionato) {
   console.log(dati);
 }
 
-getPartite("SA";"SCHEDULED");
+getPartite("SA","SCHEDULED");
