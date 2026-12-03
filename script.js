@@ -13,18 +13,13 @@ async function getPartite(campionato) {
   inizio.setHours(0, 0, 0, 0);
 
   const limite = new Date(inizio);
-  limite.setDate(inizio.getDate() + 3);
+  limite.setDate(inizio.getDate() - 3);
 
   const partite = dati.matches.filter((p) => {
     const data = new Date(p.utcDate);
     return data >= inizio && data < limite;
   });
-
-  if (partite.length === 0) {
-    console.log("Nessuna partita nei prossimi 3 giorni");
-    return;
-  }
-
+  
   for (const p of partite) {
     const quando = new Date(p.utcDate).toLocaleString("it-IT", {
       weekday: "long",
