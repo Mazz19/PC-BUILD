@@ -17,7 +17,7 @@ async function getPartite(campionato) {
 
   const partite = dati.matches.filter((p) => {
     const data = new Date(p.utcDate);
-    return data >= inizio && data < limite;
+    return data > limite &&  data <= inizio;
   });
   
   for (const p of partite) {
