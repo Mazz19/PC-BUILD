@@ -10,4 +10,4 @@ async function getPartite(id) {
   console.log(dati);
 }
 
-getPartite("2019");
+getPartite(2019);
